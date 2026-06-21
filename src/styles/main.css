@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* V1-Broken: Render-blocking font import */
+/* This will be moved to index.html for v1-broken and optimized for v2-fixed */
+/* @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap'); */
+
+body {
+  font-family: 'Inter', sans-serif; /* Default font */
+  background-color: #171717; /* Background color from palette */
+  color: #FFFFFF; /* Text color from palette */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif; /* Serif font for headings */
+  color: #FFFFFF;
+}
+
+/* V2-Fixed: Reserve space for late banner to prevent CLS */
+.banner-placeholder {
+  min-height: 90px; /* Height of the banner */
+  width: 100%;
+  background-color: #262626; /* Surface color */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #A3A3A3; /* Secondary text color */
+  font-size: 0.9rem;
+  border-radius: 16px;
+  margin-bottom: 1.5rem;
+  border: 1px solid #2F2F2F;
+}
+
+.late-banner {
+  background-color: #9E7FFF; /* Primary color */
+  color: #171717; /* Dark text for contrast */
+  padding: 1rem;
+  text-align: center;
+  font-weight: bold;
+  border-radius: 16px;
+  margin-bottom: 1.5rem;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom scrollbar for a sleek look */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #262626; /* Surface color */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #38bdf8; /* Secondary color */
+  border-radius: 10px;
+  border: 2px solid #262626;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9E7FFF; /* Primary color on hover */
+}
