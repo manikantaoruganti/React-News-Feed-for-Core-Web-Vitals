@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BoltNews - Performance Optimization Project</title>
+
+    <!-- V1-Broken: Render-blocking resources -->
+    <!-- These links will be present when version=v1-broken is active -->
+    <!-- For v2-fixed, these will be optimized or removed -->
+    <link id="v1-font-css" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" />
+    <link id="v1-main-css" rel="stylesheet" href="/src/styles/main.css" />
+
+    <!-- V2-Fixed: Font optimization -->
+    <!-- These links will be dynamically added/modified by JavaScript for v2-fixed -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link id="v2-font-css" rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" />
+    </noscript>
+
+    <!-- V2-Fixed: LCP optimization - Preload hero image -->
+    <!-- This link will be dynamically added/modified by JavaScript for v2-fixed -->
+    <link id="v2-hero-preload" rel="preload" as="image" href="https://images.pexels.com/photos/1103970/pexels-photo-1103970.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&dpr=2&fm=webp" type="image/webp" />
+
+    <style>
+      /* V2-Fixed: Ensure font-display:swap for better FCP */
+      @font-face {
+        font-family: 'Playfair Display';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(https://fonts.gstatic.com/s/playfairdisplay/v30/nuFvEIZpv-D-BPKEd_sgaFo_s_D_xS3_00.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Playfair Display';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url(https://fonts.gstatic.com/s/playfairdisplay/v30/nuFvEIZpv-D-BPKEd_sgaFo_s_D_xS3_00.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Inter';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Inter';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url(https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+    </style>
+
+    <script type="module">
+      // Dynamic loading for v1-broken vs v2-fixed
+      const isV1Broken = window.location.search.includes('version=v1-broken');
+
+      if (isV1Broken) {
+        // V1-Broken: Keep render-blocking CSS
+        document.getElementById('v1-font-css').disabled = false;
+        document.getElementById('v1-main-css').disabled = false;
+        document.getElementById('v2-font-css').remove();
+        document.getElementById('v2-hero-preload').remove();
+      } else {
+        // V2-Fixed: Optimize CSS loading
+        document.getElementById('v1-font-css').remove();
+        document.getElementById('v1-main-css').remove();
+
+        const v2FontLink = document.getElementById('v2-font-css');
+        if (v2FontLink) {
+          v2FontLink.setAttribute('media', 'print');
+          v2FontLink.onload = function() {
+            v2FontLink.removeAttribute('media');
+          };
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
